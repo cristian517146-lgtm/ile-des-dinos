@@ -64,17 +64,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px soli
 .dimg.boing{animation:boing .6s ease!important}@keyframes boing{20%{transform:scale(1.15,.8)}45%{transform:translateY(-22%) scale(.9,1.12)}70%{transform:translateY(0) scale(1.08,.92)}100%{transform:none}}
 .dw.gold img.dino{filter:sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.15) drop-shadow(0 0 10px #ffd60a);animation:none}
 .dw.img .acc{transform:translate(-50%,-50%)}
-.dw .ai{position:absolute;pointer-events:none;height:auto;z-index:2}
-.dw .ai.hat{left:var(--hx);top:var(--hy);width:calc(var(--hw)*var(--f));transform:translate(-50%,-82%) rotate(var(--ha));transform-origin:50% 100%}
-.dw .ai.eyes{left:var(--ex);top:var(--ey);width:var(--ew);transform:translate(-62%,-50%)}
-.dw .ai.neck{left:var(--nx);top:var(--ny);width:calc(var(--nw)*var(--f));transform:translate(-50%,-45%)}
-.dw .ai.ai-medaille,.dw .ai.ai-chaine{transform:translate(-50%,-25%)}
-.dw .ai.back{left:var(--bx);top:var(--by);width:calc(46% * var(--f));transform:translate(-55%,-62%);z-index:0}
-.dw .ai.ai-jetpack{transform:translate(-55%,-40%)}
-.item.prem{background:linear-gradient(#fff8d6,#ffe58f);box-shadow:0 0 0 3px #ffc300,0 5px 0 #d4a106}.dw .ai.ai-collier{transform:translate(-50%,-45%) scaleY(.55)}
-.dw .ai.back.ai-ballon{left:var(--bx);top:var(--by);width:26%;transform:translate(-50%,-100%) rotate(-8deg);transform-origin:50% 100%;animation:balloon 3s ease-in-out infinite}
-@keyframes balloon{50%{transform:translate(-50%,-104%) rotate(6deg)}}
-.dw .ai.back.ai-arc{left:50%;top:-4%;width:90%;transform:translateX(-50%);z-index:0;opacity:.95}
+.dw .ai{position:absolute;pointer-events:none;height:auto;z-index:2;transform:translate(calc(-1*var(--ax)),calc(-1*var(--ay)))}
+.dw .ai.hat{left:var(--hx);top:var(--hy);width:calc(var(--hw)*var(--s));transform:translate(calc(-1*var(--ax)),calc(-1*var(--ay))) rotate(var(--ha));transform-origin:var(--ax) var(--ay)}
+.dw .ai.eyes{left:var(--ex);top:var(--ey);width:calc(var(--ed)*var(--s))}
+.dw .ai.neck{left:var(--nx);top:var(--ny);width:calc(var(--nw)*var(--s))}
+.dw .ai.ai-collier{transform:translate(calc(-1*var(--ax)),calc(-1*var(--ay))) scaleY(.55)}
+.dw .ai.back{left:var(--bx);top:var(--by);width:calc(var(--bw)*var(--s));z-index:0}
+.dw .ai.back.ai-cape{left:var(--cx);top:var(--cy);width:calc(var(--cw)*var(--s))}
+.dw.capefront .ai.back.ai-cape{z-index:2}
+.dw .ai.back.ai-ballon{animation:balloon 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes balloon{0%,100%{transform:translate(-50%,-100%) rotate(-8deg)}50%{transform:translate(-50%,-104%) rotate(6deg)}}
+.dw .ai.back.ai-arc{left:50%;top:-4%;width:90%;transform:translateX(-50%);opacity:.95}
+.item.prem{background:linear-gradient(#fff8d6,#ffe58f);box-shadow:0 0 0 3px #ffc300,0 5px 0 #d4a106}
 .dw.img div.dimg{position:relative}.dw.img div.dimg>img.dino{position:relative;z-index:1}
 .dw.img .acc.hat{left:var(--hx);top:var(--hy);font-size:26cqw}.dw.img .acc.eyes{left:var(--ex);top:var(--ey);font-size:17cqw}
 .dw.img .acc.neck{left:var(--nx);top:var(--ny);font-size:16cqw}.dw.img .acc.back{left:var(--bx);top:var(--by);font-size:22cqw}.dw.gold::after{content:"✨";position:absolute;right:-4%;top:-6%;font-size:22cqw}
@@ -3748,9 +3749,15 @@ const bolt=(x,y,r,c)=>`<path d="M0 0h8l-5 8h7l-14 15 5-11h-7z" transform="transl
 const DK={'#ef233c':'rouge','#3a86ff':'bleu','#ffd60a':'jaune','#3cb043':'vert','#80ed99':'vert','#ff7b00':'orange','#8338ec':'violet','#ff70a6':'rose','#ff8fab':'rose','#2b2d42':'noir','#eef2f6':'blanc','#8d5524':'marron','#2ec4b6':'zapo','#ffc300':'zapo'};
 const DW={vert:.72,rose:.72,lili:.9};
 /* accessory anchors (% of image): hat, eyes, neck, back */
-const ANC={zapo:[52,6,40,0,50,25,30,55,57,30,22,58],lili:[64,9,40,0,62,33,28,55,58,34,25,62],rex:[58,6,42,-8,55,18,28,63,45,32,20,62],rouge:[64,5,40,0,55,18,28,62,57,30,20,55],bleu:[70,8,30,0,66,44,17,62,68,22,40,40],jaune:[87,28,22,10,83,39,15,73,62,20,45,22],vert:[70,5,45,0,66,14,30,60,35,30,30,72],orange:[80,12,22,0,76,22,16,64,44,18,35,40],violet:[71,15,20,0,70,27,15,55,55,16,40,40],rose:[65,22,40,0,62,33,26,58,52,28,30,65],noir:[88,30,20,0,84,48,15,75,68,20,50,20],blanc:[88,5,18,0,86,14,13,73,48,18,45,38],marron:[65,7,26,0,63,15,18,55,40,24,25,45]};
+/* per species: hat [x,y,headW,rot] · eye [x,y,diam] · neck [x,y,w] · back [x,y,w]  (% of the picture) */
+const ANC={zapo:{h:[45,9,40,-3],e:[53,28,13],n:[50,50,30],b:[30,52,45],c:[35,48,45]},lili:{h:[57,13,36,5],e:[48,35,12],n:[55,55,28],b:[32,58,40],c:[35,55,40]},rex:{h:[50,8,40,-12],e:[50,25,12],n:[52,50,26],b:[25,58,45],c:[30,52,45]},rouge:{h:[52,8,40,-5],e:[45,22,13],n:[52,57,28],b:[30,55,45],c:[35,52,45]},
+ bleu:{h:[70,22,22,10],e:[62,47,9],n:[60,72,18],b:[35,50,35],c:[57,38,40,1]},jaune:{h:[86,35,20,12],e:[85,46,8],n:[72,66,16],b:[45,30,35],c:[70,40,35,1]},vert:{h:[63,8,28,0],e:[60,20,11],n:[60,38,16],b:[40,68,35],c:[56,60,26,1]},orange:{h:[67,15,20,0],e:[69,25,8],n:[62,48,14],b:[40,45,30],c:[58,44,24,1]},
+ violet:{h:[60,18,18,-10],e:[59,30,8],n:[52,58,12],b:[50,52,30],c:[52,55,20,1]},rose:{h:[70,20,26,0],e:[64,35,10],n:[65,52,20],b:[40,60,35],c:[45,52,35]},noir:{h:[84,32,18,0],e:[78,47,8],n:[73,68,14],b:[50,25,35],c:[72,33,36,1]},blanc:{h:[84,6,14,0],e:[82,13,6],n:[80,45,12],b:[55,50,30],c:[70,50,26,1]},marron:{h:[52,9,26,-5],e:[58,18,9],n:[50,40,18],b:[35,40,40],c:[54,40,30,1]}};
+/* per accessory: anchor point inside the accessory picture [x%,y%] and size factor */
+const AA={casquette:[42,85,1.05],haut:[50,90,.75],paille:[50,80,1.25],cowboy:[50,82,1.2],toque:[50,72,.95],couronne:[50,92,.7],pirate:[50,85,1.15],viking:[50,85,1.05],mage:[42,90,.85],noel:[38,85,1],pompier:[45,85,1.05],diamants:[50,92,.75],
+ lunettes:[76,55,2.3],soleil:[70,50,2.3],star:[68,55,2.3],lunettes3d:[72,55,2.3],noeud:[50,50,.7],echarpe:[50,15,1],collier:[50,40,1],medaille:[50,8,.55],chaine:[50,10,.75],noeudor:[50,50,.7],
+ cape:[88,6,1],dragon:[55,80,1.5],jetpack:[85,40,.8],ange:[55,80,1.5],ballon:[50,100,.55],arc:[50,0,1]};
 const AK={a0:'casquette',a1:'haut',a2:'paille',a3:'cowboy',a4:'toque',a5:'couronne',a6:'lunettes',a7:'soleil',a9:'noeud',a10:'echarpe',a11:'collier',a12:'medaille',a13:'ballon',a15:'arc',a16:'pirate',a17:'viking',a18:'mage',a19:'noel',a20:'pompier',a21:'diamants',a22:'star',a23:'lunettes3d',a24:'chaine',a25:'noeudor',a26:'cape',a27:'dragon',a28:'jetpack',a29:'ange'};
-const AF={couronne:.72,haut:.8,toque:.9,noeud:.75,medaille:.6,collier:.95,pirate:1.05,mage:.85,diamants:.8,star:1.15,chaine:.75,noeudor:.75,cape:1,dragon:1.1,jetpack:.7,ange:1.15};
 const aimg=aid=>window.AIMG&&AK[aid]&&window.AIMG[AK[aid]];
 const dkey=c=>DK[(c||'').toLowerCase()];
 const hasImg=k=>!!(k&&window.DIMG&&window.DIMG[k]);
@@ -4116,10 +4123,11 @@ const SHOP=[['hat','🧢','une casquette',4],['hat','🎩','un chapeau haut-de-f
  ['hat','🏴‍☠️','un chapeau de pirate',20],['hat','⛑️','un casque de viking',25],['hat','🧙','un chapeau de magicien',30],['hat','🎅','un bonnet de Noël',20],['hat','🚒','un casque de pompier',25],['hat','💎','une couronne de diamants',60],
  ['eyes','⭐','des lunettes étoile',25],['eyes','🎬','des lunettes 3D',20],['neck','⛓️','une chaîne en or',35],['neck','🎀','un nœud papillon doré',30],
  ['back','🦸','une cape de super-héros',40],['back','🐉','des ailes de dragon',50],['back','🚀','un jetpack',70],['back','👼','des ailes d’ange',80]].map(([slot,e,n,p],i)=>({id:'a'+i,slot,e,n,p}));
-function accs(id,img){const q=(S.equip||{})[id]||{};return Object.entries(q).map(([slot,aid])=>{const a=SHOP.find(x=>x.id===aid);if(!a)return '';const u=img&&aimg(aid);return u?`<img class="ai ${slot} ai-${AK[aid]}" src="${u}" alt="" style="--f:${AF[AK[aid]]||1}">`:`<span class="acc ${slot}">${a.e}</span>`}).join('')}
+function accs(id,img){const q=(S.equip||{})[id]||{};return Object.entries(q).map(([slot,aid])=>{const a=SHOP.find(x=>x.id===aid);if(!a)return '';const u=img&&aimg(aid),q2=AA[AK[aid]]||[50,50,1];return u?`<img class="ai ${slot} ai-${AK[aid]}" src="${u}" alt="" style="--ax:${q2[0]}%;--ay:${q2[1]}%;--s:${q2[2]}">`:`<span class="acc ${slot}">${a.e}</span>`}).join('')}
 function dw(id,c,b,cls=''){const k=dkey(c);if(!hasImg(k))return `<div class="dw ${cls}">${dino(c,b)}${accs(id)}</div>`;
  const w=DW[k]||1,a=ANC[k],X=x=>((1-w)*50+w*x).toFixed(1)+'%',P=v=>v+'%',Wd=v=>(v*w).toFixed(1)+'%';
- return `<div class="dw img ${cls}" style="--hx:${X(a[0])};--hy:${P(a[1])};--hw:${Wd(a[2])};--ha:${a[3]}deg;--ex:${X(a[4])};--ey:${P(a[5])};--ew:${Wd(a[6])};--nx:${X(a[7])};--ny:${P(a[8])};--nw:${Wd(a[9])};--bx:${X(a[10])};--by:${P(a[11])}"><div class="dimg d-${k}" style="animation-delay:-${(Math.random()*2.5).toFixed(2)}s"><img class="dino" src="${window.DIMG[k]}" alt="" draggable="false" style="width:${w*100}%;margin:0 auto;display:block">${accs(id,1)}</div></div>`}
+ const st=`--hx:${X(a.h[0])};--hy:${P(a.h[1])};--hw:${Wd(a.h[2])};--ha:${a.h[3]}deg;--ex:${X(a.e[0])};--ey:${P(a.e[1])};--ed:${Wd(a.e[2])};--nx:${X(a.n[0])};--ny:${P(a.n[1])};--nw:${Wd(a.n[2])};--bx:${X(a.b[0])};--by:${P(a.b[1])};--bw:${Wd(a.b[2])};--cx:${X(a.c[0])};--cy:${P(a.c[1])};--cw:${Wd(a.c[2])}`;
+ return `<div class="dw img ${a.c[3]?'capefront ':''}${cls}" style="${st}"><div class="dimg d-${k}" style="animation-delay:-${(Math.random()*2.5).toFixed(2)}s"><img class="dino" src="${window.DIMG[k]}" alt="" draggable="false" style="width:${w*100}%;margin:0 auto;display:block">${accs(id,1)}</div></div>`}
 const zapo=()=>dw('zapo','#2ec4b6','#ffd60a');
 const GOLD=['Zapo d’Or','Étincelle','Soleil d’Or','Trésor','Pépite d’Or','Lumière','Doré','Aurore','Comète d’Or','Rayon'];
 function allDinos(){const L=[{id:'zapo',name:'Zapo',c:'#2ec4b6',b:'#ffd60a',col:'bleu-vert'}];
