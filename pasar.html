@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasar mi progreso · La Isla de los Dinos</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#5cc8f5;color:#1d2b53;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.c{background:#fff;border-radius:28px;max-width:480px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.15)}
+h1{font-size:26px;margin:0 0 8px}
+p{font-size:17px;line-height:1.45;margin:8px 0}
+button{font:inherit;font-weight:700;font-size:20px;border:0;border-radius:999px;padding:14px 26px;background:#2fbf71;color:#fff;cursor:pointer;margin-top:12px;box-shadow:0 5px 0 #1f8a50}
+textarea{width:100%;box-sizing:border-box;height:90px;margin-top:12px;border-radius:14px;border:2px solid #cfe3f0;padding:10px;font-size:12px;word-break:break-all}
+.ok{color:#1f8a50;font-weight:700}
+.bad{color:#d62828;font-weight:700}
+small{color:#667}
+</style>
+</head>
+<body>
+<div class="c">
+  <h1>🦖 Pasar mi progreso</h1>
+  <p>Este botón copia los dinos, estrellas, islas y medallas de este dispositivo para pasarlos a la versión nueva. <b>No borra nada aquí.</b></p>
+  <div id="st"></div>
+  <button id="cp">📋 Copiar mi progreso</button>
+  <textarea id="code" readonly hidden></textarea>
+  <p id="next" hidden>Ahora abre la versión nueva, entra con tu correo, ve a <b>🔒 Espacio para papás</b> y toca <b>“Pegar progreso”</b>.</p>
+  <p><small>Hazlo en el mismo celular o tablet donde juega el niño.</small></p>
+</div>
+<script>
+const KEYS=['ile-dinos-v1','isla-dinos-en-v1'];
+const st=document.getElementById('st'),code=document.getElementById('code');
+let data={};
+try{KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v)data[k]=v})}catch(e){}
+if(!Object.keys(data).length){st.innerHTML='<p class="bad">No encontré progreso guardado en este dispositivo.</p>'}
+else{try{const S=JSON.parse(data['ile-dinos-v1']||data['isla-dinos-en-v1']);st.innerHTML='<p class="ok">Encontré el progreso de '+(S.name?('<b>'+String(S.name).replace(/[<>&]/g,'')+'</b>'):'tu niño')+'.</p>'}catch(e){}}
+async function pack(o){const txt=JSON.stringify(o);
+ try{const cs=new CompressionStream('gzip');const w=new Blob([txt]).stream().pipeThrough(cs);const buf=await new Response(w).arrayBuffer();let b='';new Uint8Array(buf).forEach(x=>b+=String.fromCharCode(x));return 'DINO1:'+btoa(b)}
+ catch(e){return 'DINO0:'+btoa(unescape(encodeURIComponent(txt)))}}
+document.getElementById('cp').onclick=async()=>{
+ if(!Object.keys(data).length)return;
+ const c=await pack(data);code.value=c;code.hidden=false;document.getElementById('next').hidden=false;
+ try{await navigator.clipboard.writeText(c);st.innerHTML='<p class="ok">✔ Copiado. Ya puedes pegarlo en la versión nueva.</p>'}
+ catch(e){code.select();st.innerHTML='<p>Mantén presionado el código de abajo y toca “Copiar”.</p>'}
+};
+</script>
+</body>
+</html>
