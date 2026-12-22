@@ -1696,6 +1696,7 @@ function legHatch(g){let taps=0;const eg=()=>aim('egg_leg')?`<img src="${aim('eg
 
 /* ---------- prof ---------- */
 setTimeout(()=>{if(window.DINO_LOGIN_MSG)try{toast('⚠️ '+window.DINO_LOGIN_MSG,3500)}catch(e){}},1500);
+window.dinoOffer=()=>demoOffer();
 function demoOffer(){let o=document.getElementById('dofr');if(o)o.remove();o=document.createElement('div');o.id='dofr';
  o.style.cssText='position:fixed;inset:0;z-index:80;background:#0008;display:flex;align-items:center;justify-content:center;padding:18px';
  const C=window.DINO_CFG||{};
@@ -1951,7 +1952,7 @@ window.dinoLogin=function(e,cb){e=String(e||'').trim().toLowerCase();if(!/^[^@\s
 window.dinoLogout=function(){try{localStorage.removeItem(AK);localStorage.removeItem(CK)}catch(e){}location.replace(location.pathname)};
 var acc=null;try{acc=JSON.parse(localStorage.getItem(AK))}catch(e){}
 window.DINO_ACC=acc;
-if(!acc||!acc.e){boot(false);return}
+if(!acc||!acc.e){boot(false);if(/[?&]entrar/.test(location.search))setTimeout(function(){window.dinoOffer&&window.dinoOffer();var i=document.getElementById('dle');if(i)i.focus()},1200);return}
 var cached=null;try{cached=localStorage.getItem(CK)}catch(e){}
 var to=setTimeout(function(){if(cached){inject(cached);boot(true)}},6000);
 call(acc.e).then(function(j){clearTimeout(to);if(booted)return;if(j.ok){try{localStorage.setItem(CK,j.js)}catch(x){}inject(j.js);boot(true)}
