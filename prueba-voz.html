@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prueba de voz</title>
+<style>body{font-family:system-ui;background:#fff8e8;margin:0;padding:18px;color:#2b2b3a}h1{font-size:22px;margin:0 0 6px}p{margin:4px 0 14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}button{font-size:22px;padding:18px 10px;border-radius:14px;border:2px solid #9bd3a8;background:#fff;font-weight:700}
+button b{display:block;font-size:30px;color:#2f7d4f}#v{font-size:13px;color:#666}</style></head><body>
+<h1>Prueba de pronunciación: rose</h1><p>Toca cada botón y dime cuál número suena bien (/roz/).</p><div id="v"></div><br>
+<div class="g" id="g"></div>
+<script>
+const T=['rose','roze','rose.','la rose','rôze','rauze','rozz','roz','rose !','rose, rose'];
+let voices=[];const load=()=>{voices=speechSynthesis.getVoices();const v=fv();document.getElementById('v').textContent='Voz: '+(v?v.name+' ('+v.lang+')':'automática')};
+speechSynthesis.onvoiceschanged=load;load();
+function fv(){const L=voices.filter(v=>/^fr[-_]FR/i.test(v.lang));return L[0]||voices.find(v=>/^fr/i.test(v.lang))||null}
+T.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b>';b.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.9;const v=fv();if(v)u.voice=v;speechSynthesis.speak(u)};document.getElementById('g').append(b)});
+</script></body></html>
