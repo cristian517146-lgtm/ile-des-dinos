@@ -709,7 +709,7 @@ function webSay(s,who,v,slow){return new Promise(res=>{try{speechSynthesis.cance
 let sayId=0;
 function stopVoices(){try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}}
 /* words the device voice says wrong when they stand alone: respelled only for the voice */
-const PRON=t=>t.replace(/(^|[^\p{L}])rose(?![\p{L}])/giu,'$1roze');
+const PRON=t=>t.replace(/(^|[^\p{L}])rose(?![\p{L}])/giu,'$1rozz');
 async function say(text,who,slow){const s=PRON(clean(text));if(!s)return;const my=++sayId,gv=who==='lili'?girlVoice():null;if(gv){try{tts&&tts.stop()}catch(e){}return webSay(s,who,gv,slow)}const fv=frVoice();
  let cv=voiceSel.startsWith('claude:')?voiceSel.slice(7):(!fv?'rounded':'');
  /* Lili without a female device voice: the voice chosen for her, or another Claude voice than the main one */
