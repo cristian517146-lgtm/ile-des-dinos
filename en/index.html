@@ -1830,7 +1830,11 @@ function reqAnswer(b,d,act){const w=(window.__walkers||[]).find(x=>x.b===b);if(!
 const RBIG=['rouge','carno','argentino','vert','edmonto','therizino','iguano','bleu','styraco','jaune','kentro','deino','noir','blanc','dimetro','proto','orange','corytho'];
 const RSMALL=['compso','micro','galli','ovi','dilo','pachy','rose','zapo','lili','marron'];
 const RFLY=['violet','quetzal','archeo'];
-function roar(k){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;
+/* recorded dino sounds (ElevenLabs sound effects): window.DSFX[key] = mp3 base64, loaded from sfx.js */
+let sfxP=null,curR=null;function loadSfx(){if(window.DSFX)return Promise.resolve();if(sfxP)return sfxP;sfxP=new Promise(r=>{const sc=document.createElement('script');sc.src=(window.DINO_SFX_BASE||window.DINO_AUD_BASE||'aud/')+'sfx.js';sc.onload=r;sc.onerror=r;document.head.appendChild(sc);setTimeout(r,8000)});return sfxP}
+setTimeout(loadSfx,2500);
+function roar(k){const key=String(k||'');const D=window.DSFX;if(D&&D[key]){try{if(curR)curR.pause();const a=new Audio('data:audio/mpeg;base64,'+D[key]);a.volume=.9;curR=a;a.play().catch(()=>{});vib(RBIG.includes(key)?120:40)}catch(e){}return}if(!D)loadSfx();roarSynth(k)}
+function roarSynth(k){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;
  let h=0;for(const c of String(k||'x'))h=(h*31+c.charCodeAt(0))%997;const v=h/997;
  const big=RBIG.includes(k),small=RSMALL.includes(k),fly=RFLY.includes(k),sea=k==='plesio'||String(k).startsWith('leg');
  const f0=fly?520+v*300:small?300+v*220:big?70+v*50:150+v*80,dur=fly?.55:small?.45:big?1.1:.8;
